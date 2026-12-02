@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - Sri Sai Srinivasa Fancy Rental Shop</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="loading">
+  <div class="layout">
+    <aside class="sidebar">
+      <img class="logo" src="logo.svg" alt="Sri Sai Srinivasa Fancy Rental Shop logo">
+      <nav>
+        <button class="menu-btn" data-view="search" type="button">🔍 Search</button>
+        <button class="menu-btn" data-view="create" type="button">➕ Create</button>
+        <button class="menu-btn" data-view="update" type="button">✏️ Update</button>
+      </nav>
+      <div class="spacer"></div>
+      <div class="user-line" id="userEmail"></div>
+      <button class="menu-btn logout" id="logoutBtn" type="button">Logout</button>
+    </aside>
+
+    <main class="content">
+      <div id="appError" class="app-error hidden" role="alert"></div>
+
+      <!-- Home / portal description -->
+      <section id="view-home" class="view active">
+        <div class="panel hero">
+          <h2>Welcome to Sri Sai Srinivasa Fancy Rental Shop</h2>
+          <p>
+            Sri Sai Srinivasa Fancy Rental Shop rents out fancy items for functions, festivals,
+            weddings, school and cultural programs, photo shoots and parties. Our collection includes
+            costumes, jewellery, decorations, lighting, furniture, props and footwear, available on rent
+            at affordable prices.
+          </p>
+          <p>This portal helps the shop staff to keep track of every rental:</p>
+          <ul>
+            <li><strong>Create</strong> – record a customer and all the items they have rented, with cost, quantity and payment status for each item.</li>
+            <li><strong>Search</strong> – find rentals by date, customer name, item type or item name.</li>
+            <li><strong>Update</strong> – for rentals that still have unpaid items, change item status, quantity or cost and see the balance amount.</li>
+          </ul>
+          <p>Choose a menu on the left to get started.</p>
+        </div>
+      </section>
+
+      <!-- Create -->
+      <section id="view-create" class="view">
+        <div class="panel">
+          <h2>Create Rental</h2>
+          <form id="createForm" novalidate>
+            <h3 class="section-title">Customer details</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="c-customerName">Customer name</label>
+                <input id="c-customerName" type="text" required>
+              </div>
+              <div class="field">
+                <label for="c-phone">Phone number</label>
+                <input id="c-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required>
+              </div>
+              <div class="field">
+                <label for="c-email">Email ID (optional)</label>
+                <input id="c-email" type="email" placeholder="name@example.com">
+              </div>
+              <div class="field">
+                <label for="c-rentDate">Date items are rented</label>
+                <input id="c-rentDate" type="date" required>
+              </div>
+            </div>
+
+            <h3 class="section-title">Items</h3>
+            <div class="table-wrap" style="margin-top:0">
+              <table class="items-table">
+                <thead>
+                  <tr>
+                    <th>#</th><th>Item name</th><th>Item type</th><th>Cost (₹)</th>
+                    <th>Quantity</th><th>Status</th><th>Item total</th><th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="c-items"></tbody>
+              </table>
+            </div>
+            <div class="actions">
+              <button class="btn outline" type="button" id="addItemBtn">+ Add item</button>
+            </div>
+
+            <div class="summary">
+              <div class="field">
+                <label for="c-total">Total cost (₹)</label>
+                <input id="c-total" type="text" readonly value="0.00">
+              </div>
+              <div class="field status-box">
+                <label>Overall status</label>
+                <span class="badge" id="c-overall">—</span>
+              </div>
+            </div>
+
+            <p id="createError" class="error" role="alert"></p>
+            <div class="actions">
+              <button class="btn" type="submit" id="createSubmit">Submit</button>
+              <button class="btn secondary" type="button" id="createReset">Clear</button>
+            </div>
+            <p id="createSuccess" class="success" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Search -->
+      <section id="view-search" class="view">
+        <div class="panel">
+          <h2>Search Rentals</h2>
+          <form id="searchForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="s-date">Date rented</label>
+                <input id="s-date" type="date">
+              </div>
+              <div class="field">
+                <label for="s-customerName">Customer name</label>
+                <input id="s-customerName" type="text">
+              </div>
+              <div class="field">
+                <label for="s-itemType">Item type</label>
+                <select id="s-itemType"></select>
+              </div>
+              <div class="field">
+                <label for="s-itemName">Item name</label>
+                <input id="s-itemName" type="text">
+              </div>
+            </div>
+            <div class="actions">
+              <button class="btn" type="submit">Search</button>
+              <button class="btn secondary" type="button" id="searchClear">Clear</button>
+            </div>
+          </form>
+          <div id="searchCount" class="result-count"></div>
+          <div id="searchResults" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- Update -->
+      <section id="view-update" class="view">
+        <div class="panel">
+          <h2>Update Unpaid Rentals</h2>
+          <p>These rentals still have unpaid items. Click <strong>Update</strong> to change item status, quantity or cost.</p>
+          <div class="field" style="max-width:320px">
+            <label for="u-customerName">Filter by customer name</label>
+            <input id="u-customerName" type="text" placeholder="Type to filter">
+          </div>
+          <div id="updateResults" class="table-wrap"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Update dialog: customer details are read-only; items can be edited and new items added -->
+  <dialog id="updateDialog" class="wide">
+    <form id="updateForm" novalidate>
+      <h3>Update Rental</h3>
+      <div class="info-box" id="u-info"></div>
+      <div class="table-wrap" style="margin-top:0">
+        <table class="items-table">
+          <thead>
+            <tr>
+              <th>Item name</th><th>Item type</th><th>Cost (₹)</th><th>Quantity</th>
+              <th>Status</th><th>Paid date</th><th>Item total</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="u-items"></tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button class="btn outline" type="button" id="u-addItem">+ Add item</button>
+      </div>
+      <div class="summary">
+        <div class="field">
+          <label for="u-total">Total cost (₹)</label>
+          <input id="u-total" type="text" readonly>
+        </div>
+        <div class="field status-box">
+          <label>Overall status</label>
+          <span class="badge" id="u-overall">—</span>
+        </div>
+        <div class="field" id="u-balance-field">
+          <label for="u-balance">Balance amount (₹)</label>
+          <input id="u-balance" type="text" readonly>
+        </div>
+      </div>
+      <p id="updateError" class="error" role="alert"></p>
+      <div class="actions">
+        <button class="btn" type="submit" id="updateSave">Save changes</button>
+        <button class="btn secondary" type="button" id="updateCancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
